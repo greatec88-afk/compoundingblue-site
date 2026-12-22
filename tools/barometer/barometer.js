@@ -60,8 +60,9 @@ function fmtSigned(v, dec) { const s = v.toFixed(dec); return (v > 0 ? '+' : '')
 function display(kind, latest, change) {
   if (kind === 'claims') {
     const cv = +(change / 1e4).toFixed(1);
+    const cd = Math.abs(change) < 10000 ? fmtSigned(Math.round(change), 0) + '人' : fmtSigned(cv, 1) + '万人';
     return { latest_display: (latest / 1e4).toFixed(1) + '万人', change_value: cv, change_unit: '万',
-             change_decimals: 1, change_display: fmtSigned(cv, 1) + '万人' };
+             change_decimals: 1, change_display: cd };
   }
   const bp = Math.round(change * 100);
   return { latest_display: latest.toFixed(2) + '%', change_value: bp, change_unit: 'bp',
