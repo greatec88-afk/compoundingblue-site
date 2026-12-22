@@ -47,7 +47,7 @@ t('无日历节点也能跑：议息日 10/28 出现在 10/27 那期', load('ass
 t('实际利率 +18bp', out.pillars[0].change_display === '+18bp');
 t('通胀预期 −8bp', out.pillars[2].change_display === '-8bp');
 t('10年期 = 实际 + 通胀 (+10bp)', out.pillars[3].change_display === '+10bp');
-t('初请 −0.2万人', out.pillars[1].change_display === '-0.2万人');
+t('初请 −2000人（不足1万人整数）', out.pillars[1].change_display === '-2000人');
 t('上升=逆风：实际利率上升 → 顺风分 < 0', out.pillars[0].score < 0 && out.pillars[0].headwind);
 t('下降=顺风：通胀预期下降 → 顺风分 > 0', out.pillars[2].score > 0 && !out.pillars[2].headwind);
 t('初请截至 10/10（滞后一周）', out.pillars[1].as_of === '2026-10-10');

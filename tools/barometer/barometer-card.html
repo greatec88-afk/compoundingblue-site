@@ -180,7 +180,7 @@ function build(){
     el.innerHTML=`<div class="bar" style="background:${PILLAR_COLOR[p.key]}"></div>
       <div class="who"><div class="nm">${p.name}</div><div class="tk">${p.factor} · <b>${p.latest_display||'—'}</b>${lag}</div></div>
       <div class="wx">${ICON[p.icon]||ICON.na}<div class="lb">${p.label}</div></div>
-      <div class="num"><div class="ret ${cls}"><span class="n"></span><span class="u">${UNIT[p.change_unit]||p.change_unit||''}</span></div>
+      <div class="num"><div class="ret ${cls}"><span class="n"></span><span class="u">${(p.kind==='claims'&&p.change!=null&&Math.abs(p.change)<10000)?'人':(UNIT[p.change_unit]||p.change_unit||'')}</span></div>
         <div class="tag ${tagOf(p).startsWith('罕见')?'hi':''}">${tagOf(p)}</div></div>`;
     box.appendChild(el);
     return {el,p,svg:el.querySelector('.wx svg'),ret:el.querySelector('.ret .n'),
@@ -222,8 +222,9 @@ window.renderAt=function(t,isStatic){
     const s=seg(t,ta+.2,ta+.65);
     c.svg.style.opacity=Math.min(1,s*3);
     c.svg.style.transform=`scale(${.4+.6*eBack(s)})`;
-    const v=c.p.change_value;
-    c.ret.textContent=v==null?'—':fmtNum(v*eOut(seg(t,ta+.2,ta+.95)),c.p);
+    const small=c.p.kind==='claims'&&c.p.change!=null&&Math.abs(c.p.change)<10000;
+    const v=small?c.p.change:c.p.change_value;
+    c.ret.textContent=v==null?'—':fmtNum(v*eOut(seg(t,ta+.2,ta+.95)),small?{change_decimals:0}:c.p);
     if(c.rays){c.rays.style.transformOrigin='32px 32px';c.rays.style.transform=`rotate(${t*20}deg)`;}
     if(c.bolt){const ph=(t%2.4)/2.4;c.bolt.style.opacity=(ph>.86&&ph<.88)?.25:(ph>.92&&ph<.94)?.4:1;}
     c.drops.forEach(dr=>{const pr=((t+parseFloat(dr.dataset.d))%1.2)/1.2;
